@@ -16,4 +16,4 @@
 | Technologia | Zastosowanie |
 | --- | --- |
 | Node.js i Express | API REST do obsługi ofert. Backend nadaje datę dodania, waliduje dane, obsługuje wyszukiwanie, filtrowanie i sortowanie oraz sprawdza warunki promocji przy zapisie. |
-| SQLite | Przechowywanie samochodów, danych technicznych, wyposażenia i cen promocyjnych w pliku bazy danych. |
+| MySQL | Przechowywanie samochodów, danych technicznych, wyposażenia i cen promocyjnych w pliku bazy danych. |
