@@ -47,20 +47,7 @@ Aplikacja do zarządzania ofertą samochodów w salonie ZŁOMEX.
 | `nazwa` | `string` | Nazwa elementu wyposażenia. |
 | `wStandardzie` | `boolean` | Informacja, czy element należy do wyposażenia standardowego. |
 
-## Zespół
-
-- Mateusz Chodorowski
-- Karol Łepkowski
-
-## Repozytorium
-
-[ZŁOMEX na GitHubie](https://github.com/seqqu20/zlomex)
-
 ## Architektura komponentów
-
-Proponowana struktura jest niezależna od frameworka. Widoki obsługują działania użytkownika, logika oferty odpowiada za reguły biznesowe, a repozytorium zapisuje i odczytuje dane.
-
-### Widoki i komponenty interfejsu
 
 | Komponent | Odpowiedzialność |
 | --- | --- |
@@ -75,3 +62,8 @@ Proponowana struktura jest niezależna od frameworka. Widoki obsługują działa
 | `FormularzSamochodu` | Zbiera dane podstawowe, status, dane techniczne i wyposażenie. Pokazuje błędy walidacji i przekazuje dane do zapisu. |
 | `DialogUsunieciaSamochodu` | Pokazuje nazwę samochodu i prosi o potwierdzenie. Usunięcie następuje dopiero po potwierdzeniu. |
 | `PanelPromocji` | Pokazuje, czy samochód spełnia warunki promocji, i umożliwia jej nałożenie. |
+
+## Zespół
+
+- Mateusz Chodorowski
+- Karol Łepkowski
