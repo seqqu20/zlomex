@@ -49,20 +49,19 @@ Aplikacja do zarządzania ofertą samochodów w salonie ZŁOMEX.
 
 ## Architektura komponentów
 
-| Komponent | Odpowiedzialność |
-| --- | --- |
-| `WidokOferty` | Pobiera samochody, przechowuje ustawienia wyszukiwania, filtrowania i sortowania oraz przekazuje wynik do listy. Udostępnia przejście do dodawania samochodu. |
-| `PanelFiltrowOferty` | Zawiera wyszukiwarkę po marce lub modelu, filtr statusu i wybór kolejności cen od najniższej lub od najwyższej. |
-| `ListaSamochodow` | Wyświetla wynik wyszukiwania lub komunikat o braku pasujących samochodów. |
-| `PozycjaSamochodu` | Pokazuje markę, model, cenę i status. Prowadzi do szczegółów ogłoszenia. |
-| `WidokSzczegolowSamochodu` | Pobiera samochód według `id`. Wyświetla dane ogłoszenia, datę dodania i cenę z uwzględnieniem promocji. Udostępnia akcje edycji, usunięcia i nałożenia promocji. |
-| `DaneTechniczneSamochodu` | Wyświetla rok produkcji, przebieg, paliwo, skrzynię biegów, kolor i informację o kierownicy po prawej stronie. |
-| `ListaWyposazenia` | Wyświetla elementy wyposażenia i oznacza, które są w standardzie. |
-| `WidokEdycjiSamochodu` | Uruchamia formularz w trybie dodawania lub edycji. W trybie edycji pobiera dane po `id` i wypełnia nimi formularz. |
-| `FormularzSamochodu` | Zbiera dane podstawowe, status, dane techniczne i wyposażenie. Pokazuje błędy walidacji i przekazuje dane do zapisu. |
-| `DialogUsunieciaSamochodu` | Pokazuje nazwę samochodu i prosi o potwierdzenie. Usunięcie następuje dopiero po potwierdzeniu. |
-| `PanelPromocji` | Pokazuje, czy samochód spełnia warunki promocji, i umożliwia jej nałożenie. |
-
+| **Komponent** | **Odpowiedzialność** | **Typ relacji** | **Typy danych** |
+|---|---|---|---|
+| `WidokOferty` | Pobiera samochody i przechowuje ustawienia wyszukiwania, filtrowania i sortowania. Udostępnia dodawanie samochodu. | **Rodzic** → `PanelFiltrowOferty`, `ListaSamochodow`<br>**Routing** → `WidokEdycjiSamochodu` | `Samochod[]`, `UstawieniaOferty` |
+| `PanelFiltrowOferty` | Udostępnia wyszukiwanie po marce lub modelu, filtr statusu i sortowanie według ceny. | **Wejście** ← `WidokOferty`<br>**Zdarzenie** → `WidokOferty` | `UstawieniaOferty` |
+| `ListaSamochodow` | Wyświetla wyniki lub komunikat o braku pasujących samochodów. | **Wejście** ← `WidokOferty`<br>**Rodzic** → `PozycjaSamochodu` (0..*) | `Samochod[]`, `PodsumowanieSamochodu` |
+| `PozycjaSamochodu` | Pokazuje markę, model, cenę i status. Prowadzi do szczegółów ogłoszenia. | **Wejście** ← `ListaSamochodow`<br>**Routing** → `WidokSzczegolowSamochodu` | `PodsumowanieSamochodu`, `IdSamochodu` |
+| `WidokSzczegolowSamochodu` | Pobiera ogłoszenie po `id`. Pokazuje datę dodania i cenę z uwzględnieniem promocji. Udostępnia edycję, usunięcie i nałożenie promocji. | **Rodzic** → `DaneTechniczneSamochodu`, `ListaWyposazenia`, `PanelPromocji`<br>**Dialog** ↔ `DialogUsunieciaSamochodu`<br>**Routing** → `WidokEdycjiSamochodu` | `IdSamochodu`, `Samochod`, `DaneTechniczne`, `ElementWyposazenia[]`, `WarunkiPromocji`, `boolean` |
+| `DaneTechniczneSamochodu` | Wyświetla rok produkcji, przebieg, paliwo, skrzynię biegów, kolor oraz informację o kierownicy po prawej stronie. | **Wejście** ← `WidokSzczegolowSamochodu` | `DaneTechniczne` |
+| `ListaWyposazenia` | Wyświetla wyposażenie i oznacza elementy dostępne w standardzie. | **Wejście** ← `WidokSzczegolowSamochodu` | `ElementWyposazenia[]` |
+| `WidokEdycjiSamochodu` | Uruchamia formularz dodawania lub edycji. W trybie edycji pobiera dane po `id`. | **Rodzic** → `FormularzSamochodu`<br>**Routing** ← `WidokOferty`, `WidokSzczegolowSamochodu` | `TrybFormularza`, `IdSamochodu` w trybie edycji, `DaneFormularzaSamochodu` |
+| `FormularzSamochodu` | Zbiera dane podstawowe, status, dane techniczne i wyposażenie. Pokazuje błędy walidacji i przekazuje dane do zapisu. | **Wejście** ← `WidokEdycjiSamochodu`<br>**Zdarzenie** → `WidokEdycjiSamochodu` | `TrybFormularza`, `DaneFormularzaSamochodu` |
+| `DialogUsunieciaSamochodu` | Wyświetla nazwę samochodu i prosi o potwierdzenie usunięcia. | **Dialog** ↔ `WidokSzczegolowSamochodu` | Wejście `nazwaSamochodu: string`, wynik `potwierdzono: boolean` |
+| `PanelPromocji` | Pokazuje, czy samochód spełnia warunki promocji, i udostępnia akcję jej nałożenia. | **Wejście** ← `WidokSzczegolowSamochodu`<br>**Zdarzenie** → `WidokSzczegolowSamochodu` | `WarunkiPromocji`, zdarzenie `nalozPromocje: void` |
 
 ## Zespół
 
