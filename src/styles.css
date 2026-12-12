@@ -1,0 +1,24 @@
+:root {
+  color: #24292c;
+  background: #f5f6f5;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.kontener { width: min(940px, calc(100% - 32px)); margin-inline: auto; }
+header { background: #26332e; color: white; padding: 14px 0; font-size: 1.25rem; font-weight: 750; }
+main { padding-block: 22px 40px; }
+h1 { margin: 0 0 18px; font-size: clamp(1.6rem, 3vw, 2rem); }
+form { margin-bottom: 16px; }
+label { display: block; font-weight: 600; margin-bottom: 5px; }
+.pola-szukania { display: flex; gap: 8px; max-width: 470px; }
+input, button { font: inherit; padding: 8px 11px; border-radius: 4px; }
+input { flex: 1; min-width: 0; border: 1px solid #aeb9b3; }
+button { cursor: pointer; color: white; background: #215844; border: 1px solid #215844; }
+button:disabled { opacity: .6; cursor: default; }
+.tabela { overflow-x: auto; background: white; border: 1px solid #d6ddd8; border-radius: 5px; }
+table { border-collapse: collapse; width: 100%; min-width: 490px; }
+th, td { padding: 11px 14px; text-align: left; }
+th { background: #e9eee9; }
+td { border-top: 1px solid #e4e9e5; }
+.blad { color: #8c2525; }
