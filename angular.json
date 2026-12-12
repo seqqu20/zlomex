@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "projects": {
+    "zlomex": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "src",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": "dist/zlomex",
+            "browser": "src/main.ts",
+            "index": "src/index.html",
+            "styles": ["src/styles.css"],
+            "tsConfig": "tsconfig.json"
+          }
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": { "buildTarget": "zlomex:build" }
+        }
+      }
+    }
+  },
+  "cli": { "analytics": false }
+}
